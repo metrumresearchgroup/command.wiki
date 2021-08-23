@@ -4,11 +4,7 @@ The base `*exec.Cmd` in the standard library is difficult to wire up correctly. 
 
 `cmd` seeks to smooth those quirks over and provide a simpler interface.
 
-It also adds a few `Kill` functions in the wrapper:
-
-* `Kill()` kills immediately by first trying to cancel the context (if available), then sending a kill signal to the process if not.
-* `KillTimer(d time.Duration)` waits on a `Sleep` before killing the process.
-* `KillAfter(t time.Time)` waits until the specified time is reached before closing.
+## Using with IO
 
 `*cmd.Cmd` provides the functionality of `*exec.Cmd`, but it provides I/O wiring tools. It supports `Run`, `CombinedOutput`, and `Start`/`Wait` functions through embedding. 
 
@@ -33,3 +29,12 @@ To partially wire inputs and outputs, you can pass them into `WireIO` and it wil
 	_, _ = fmt.Fprintln(writer, ":q!")
 	_ = c.Wait()
 ```
+
+## Process Control
+
+It also adds a few `Kill` functions in the wrapper:
+
+* `Kill()` kills immediately by first trying to cancel the context (if available), then sending a kill signal to the process if not.
+* `KillTimer(d time.Duration)` waits on a `Sleep` before killing the process.
+* `KillAfter(t time.Time)` waits until the specified time is reached before closing.
+
