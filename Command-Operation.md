@@ -10,6 +10,10 @@ The base `*exec.Cmd` in the standard library is difficult to wire up correctly. 
 
 Every other action you can take on an `exec.Cmd` is also possible through this embedded pass-through.
 
+```go
+c.Process.
+```
+
 To run a program with interactive IO, you simply invoke this:
 
 ```go
@@ -19,7 +23,7 @@ To run a program with interactive IO, you simply invoke this:
 	_ = c.Wait() 
 ```
 
-To partially wire inputs and outputs, you can pass them into `WireIO` and it will handle the copies:
+To partially wire inputs and outputs, you can pass them into `WireIO` and it will handle the `io.Copy` task:
 
 ```go
 	reader, writer, _ := os.Pipe()
@@ -34,7 +38,7 @@ To partially wire inputs and outputs, you can pass them into `WireIO` and it wil
 
 It also adds a few `Kill` functions in the wrapper:
 
-* `Kill()` kills immediately by first trying to cancel the context (if available), then sending a kill signal to the process if not.
+* `Kill()` kills immediately via context or signal, depending on how you set your command up.
 * `KillTimer(d time.Duration)` waits on a `Sleep` before killing the process.
 * `KillAfter(t time.Time)` waits until the specified time is reached before closing.
 
