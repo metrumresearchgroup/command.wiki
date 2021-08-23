@@ -8,7 +8,7 @@ It also adds a few `Kill` functions in the wrapper:
 
 * `Kill()` kills immediately by first trying to cancel the context (if available), then sending a kill signal to the process if not.
 * `KillTimer(d time.Duration)` waits on a `Sleep` before killing the process.
-# `KillAfter(t time.Time)` waits until the specified time is reached before closing.
+* `KillAfter(t time.Time)` waits until the specified time is reached before closing.
 
 `*cmd.Cmd` provides the functionality of `*exec.Cmd`, but it provides I/O wiring tools. It supports `Run`, `CombinedOutput`, and `Start`/`Wait` functions through embedding. 
 
