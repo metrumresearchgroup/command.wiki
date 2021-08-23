@@ -10,10 +10,6 @@ The base `*exec.Cmd` in the standard library is difficult to wire up correctly. 
 
 Every other action you can take on an `exec.Cmd` is also possible through this embedded pass-through.
 
-```go
-c.Process.
-```
-
 To run a program with interactive IO, you simply invoke this:
 
 ```go
